@@ -6,12 +6,13 @@ Se usa el service worker oficial de Angular (`ngsw-worker.js`), configurado en
 `ngsw-config.json`. Solo se registra en producción, cuando la aplicación se estabiliza
 o tras 30 segundos (`registerWhenStable:30000`), y requiere HTTPS.
 
-- **Precarga:** shell de la aplicación (`index.html`, JS, CSS), manifiesto, iconos,
+- **Precarga:** shell de la aplicación (`index.csr.html`, JS, CSS), manifiesto, iconos,
   fuentes locales, recursos de `public/offline` y los iconos usados por las páginas
   institucionales.
 - **Carga diferida:** el resto de iconos de `assets/ionicons`.
-- **Navegación:** `navigationRequestStrategy: performance`; cualquier ruta de la SPA se
-  resuelve offline con el `index.html` precargado. `/api` y `/uploads` quedan excluidos.
+- **Navegación:** `navigationRequestStrategy: freshness`. Con conexión, el worker conserva
+  las respuestas HTTP de Pages. Si falla la red, usa `index.csr.html` y el guard offline
+  decide si la ruta está disponible. `/api` y `/uploads` quedan excluidos.
 - **Sin `dataGroups`:** ninguna respuesta de la API se guarda en Cache Storage.
 
 El service worker valida cada recurso contra los hashes de `ngsw.json`. Si el hosting

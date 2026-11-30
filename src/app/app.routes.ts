@@ -56,7 +56,7 @@ import { GestionNotificacionesComponent } from './pages/admin/gestion-notificaci
 
 const applicationRoutes: Routes = [
   { path: 'sin-conexion', component: OfflinePageComponent },
-  { path: '', redirectTo: '/inicio', pathMatch: 'full' },
+  { path: '', component: InicioComponent, pathMatch: 'full' },
 
   // Públicas
   { path: 'login', component: LoginComponent },
@@ -64,7 +64,7 @@ const applicationRoutes: Routes = [
   { path: 'forgot-password', component: ForgotPasswordComponent },
   { path:'reset-password', component: ResetPasswordComponent},
   { path: 'verificar-correo', component: VerificarCorreoComponent },
-  { path: 'inicio',component: InicioComponent},
+  { path: 'inicio', redirectTo: '/', pathMatch: 'full' },
   { path: 'privacidad', component: Privacidad},
   { path: 'terminos', component: Terminos},
   { path: 'seguridad', component: Seguridad},
@@ -145,10 +145,10 @@ const applicationRoutes: Routes = [
   
   // Rutas de error específicas (públicas)
   { path: 'error-400', component: Error400Component },
-  { path: 'error-404', component: Error404Component },
+  { path: 'error-404', component: Error404Component, title: 'Página no encontrada | IEST Tiozihuatl' },
   { path: 'error-500', component: Error500Component },
 
-  { path: '**', redirectTo: '/error-404' },
+  { path: '**', component: Error404Component, title: 'Página no encontrada | IEST Tiozihuatl' },
 ];
 
 export const routes: Routes = [{ path: '', canActivateChild: [onlineGuard], children: applicationRoutes }];

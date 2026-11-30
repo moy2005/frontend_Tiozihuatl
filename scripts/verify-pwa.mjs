@@ -11,7 +11,7 @@ const html = (await read('index.html')).toString();
 assert.equal(manifest.display, 'standalone');
 assert.equal(manifest.id, '/');
 assert.equal(manifest.scope, '/');
-assert.equal(manifest.start_url, '/inicio');
+assert.equal(manifest.start_url, '/');
 assert.equal(manifest.lang, 'es-MX');
 assert.match(html, /<html[^>]+lang="es-MX"/);
 assert.match(html, /rel="manifest"[^>]+href="manifest.webmanifest"/);
@@ -34,8 +34,18 @@ for (const icon of [...manifest.icons,
 
 assert.deepEqual(sw.dataGroups, [], 'La caché del worker no debe almacenar respuestas de la API.');
 assert.ok(sw.hashTable[sw.index], 'El HTML de arranque debe estar versionado.');
-// A root 404.html disables Cloudflare Pages' native SPA fallback.
-await assert.rejects(() => read('404.html'), { code: 'ENOENT' });
+assert.equal(sw.index, '/index.csr.html', 'Las rutas offline necesitan el shell sin prerenderizar.');
+assert.match((await read(sw.index)).toString(), /<app-root>\s*<\/app-root>/);
+const notFound = await read('404.html');
+assert.deepEqual(notFound, await read('error-404/index.html'), 'Pages debe reutilizar la interfaz 404 de Angular.');
+assert.match(notFound.toString(), /name="robots" content="noindex"/);
+assert.match(notFound.toString(), /No encontramos esta página/);
+const redirects = (await read('_redirects')).toString();
+assert.match(redirects, /^\/inicio \/ 301$/m);
+assert.doesNotMatch(redirects, /^\/\*/m, 'El fallback de Pages solo debe aplicarse a rutas conocidas.');
+for (const route of ['/login', '/reset-password', '/perfil', '/my-loans', '/sin-conexion']) {
+  assert.ok(redirects.includes(`${route} /index.csr 200`), `Falta el acceso directo a ${route}`);
+}
 const headers = (await read('_headers')).toString();
 assert.match(headers, /Cache-Control: no-cache, no-transform/);
 assert.match(headers, /Permissions-Policy: microphone=\(self\)/);
@@ -56,7 +66,7 @@ const handlesNavigation = (requestUrl) => {
   sw.navigationUrls.some((rule) => rule.positive && new RegExp(rule.regex).test(url)) &&
   !sw.navigationUrls.some((rule) => !rule.positive && new RegExp(rule.regex).test(url)));
 };
-assert.equal(sw.navigationRequestStrategy, 'performance');
+assert.equal(sw.navigationRequestStrategy, 'freshness');
 for (const route of ['/inicio', '/about', '/seguridad', '/contactanos', '/privacidad', '/terminos', '/sin-conexion', '/sin-conexion?volver=%2Fmateriales', '/materiales']) {
   assert.ok(handlesNavigation(route), `La ruta no puede abrir la aplicación: ${route}`);
 }

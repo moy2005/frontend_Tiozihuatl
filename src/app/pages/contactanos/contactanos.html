@@ -4,7 +4,7 @@
   <div class="hero-section">
     <div class="hero-content">
       <h1 class="hero-title">Contáctanos</h1>
-      <p class="hero-subtitle">Estamos disponibles para atenderte</p>
+      <p class="hero-subtitle">Instituto de Estudios Superiores Tiozihuatl · Huejutla de Reyes, Hidalgo</p>
     </div>
    
   </div>
@@ -179,7 +179,7 @@
   </div>
 
   <!-- EMPTY STATE -->
-  <div *ngIf="!cargando && !mostrarContacto" class="empty-wrapper">
+  <div *ngIf="browser && !cargando && !mostrarContacto" class="empty-wrapper">
     <i class="ph ph-warning-circle"></i>
     <h3>Información no disponible</h3>
     <p>La información de contacto no está disponible en este momento.</p>

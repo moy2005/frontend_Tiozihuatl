@@ -9,6 +9,7 @@ import { ActivatedRoute, RouterModule } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { NewsService } from '../../api/services/news.service';
 import { TextoEnlazadoComponent } from '../../components/texto-enlazado/texto-enlazado';
+import { SeoService } from '../../seo/seo.service';
 
 interface NoticiaDetalle {
   id_noticia: number;
@@ -36,7 +37,8 @@ export class DetalleNoticiaComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private newsService: NewsService
+    private newsService: NewsService,
+    private seo: SeoService,
   ) {}
 
   ngOnInit(): void {
@@ -46,9 +48,10 @@ export class DetalleNoticiaComponent implements OnInit {
   async cargarDetalle(): Promise<void> {
     this.cargando = true;
     this.noEncontrado = false;
+    const routeId = this.route.snapshot.paramMap.get('id');
 
     try {
-      const id = Number(this.route.snapshot.paramMap.get('id'));
+      const id = Number(routeId);
 
       if (!Number.isInteger(id) || id <= 0) {
         this.noEncontrado = true;
@@ -58,11 +61,13 @@ export class DetalleNoticiaComponent implements OnInit {
       const noticia = await firstValueFrom(this.newsService.getPublicNewsById(id));
       this.noticia = noticia || null;
       this.noEncontrado = !this.noticia;
+      if (noticia) this.seo.publishDetail('noticias', id, noticia.titulo, noticia.contenido);
     } catch (error: any) {
       console.error('Error al cargar detalle de noticia:', error);
       this.noEncontrado = error?.status === 404;
       this.noticia = null;
     } finally {
+      if (this.noEncontrado) this.seo.excludeDetail('noticias', routeId);
       this.cargando = false;
     }
   }

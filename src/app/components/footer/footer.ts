@@ -1,4 +1,5 @@
-import { Component, OnInit, CUSTOM_ELEMENTS_SCHEMA, ViewEncapsulation, ChangeDetectorRef, inject } from '@angular/core';
+import { Component, OnInit, CUSTOM_ELEMENTS_SCHEMA, ViewEncapsulation, ChangeDetectorRef, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { ContactService } from '../../api/services/contact.service';
@@ -35,6 +36,7 @@ interface ContactInfo {
   encapsulation: ViewEncapsulation.None,
 })
 export class Footer implements OnInit {
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   readonly connection = inject(ConnectivityService);
   currentYear = new Date().getFullYear();
   cargandoContacto = false;
@@ -45,7 +47,7 @@ export class Footer implements OnInit {
 
   publicRoutes: PublicRoutes = {
     institucional: [
-      { label: 'Inicio', path: '/inicio' },
+      { label: 'Inicio', path: '/' },
       { label: 'Quiénes somos', path: '/about' },
       { label: 'Uso sin conexión', path: '/sin-conexion' },
       { label: 'Noticias', path: '/noticias' },
@@ -98,7 +100,7 @@ export class Footer implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.cargarContacto();
+    if (this.browser) this.cargarContacto();
   }
 
   async cargarContacto(): Promise<void> {

@@ -5,7 +5,7 @@
   "description": "Portal institucional y servicios de la biblioteca del Instituto de Estudios Superiores Tiozihuatl.",
   "lang": "es-MX",
   "dir": "ltr",
-  "start_url": "/inicio",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",

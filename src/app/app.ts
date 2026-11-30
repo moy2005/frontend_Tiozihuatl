@@ -10,6 +10,7 @@ import { ConnectivityService } from './pwa/connectivity.service';
 import { PwaService } from './pwa/pwa.service';
 import { PushNotificationService } from './pwa/push-notification.service';
 import { playSplashIntro } from './splash-intro';
+import { SeoService } from './seo/seo.service';
 
 @Component({
   selector: 'app-root',
@@ -33,6 +34,7 @@ export class App {
   readonly connection = inject(ConnectivityService);
   private readonly pwa = inject(PwaService);
   private readonly push = inject(PushNotificationService);
+  private readonly seo = inject(SeoService);
   mostrarNavbar = signal(true);
   mostrarFooter = signal(true);
 
@@ -50,7 +52,8 @@ export class App {
     });
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe(() => {
+      .subscribe(event => {
+        this.seo.updateRoute(event.urlAfterRedirects);
         this.auth.registerSessionActivity();
         void this.push.syncSession(() => this.auth.getSessionUserId());
 

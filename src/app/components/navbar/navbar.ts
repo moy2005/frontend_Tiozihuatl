@@ -1,5 +1,5 @@
-import { Component, OnInit, AfterViewInit, OnDestroy, CUSTOM_ELEMENTS_SCHEMA, ViewEncapsulation, NgZone, ElementRef, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, AfterViewInit, OnDestroy, CUSTOM_ELEMENTS_SCHEMA, ViewEncapsulation, NgZone, ElementRef, PLATFORM_ID, inject } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { UserProfileService } from '../../api/services/user-profile.service';
 import { NewsService } from '../../api/services/news.service';
@@ -20,6 +20,7 @@ import { filter } from 'rxjs/operators';
   encapsulation: ViewEncapsulation.None
 })
 export class Navbar implements OnInit, AfterViewInit, OnDestroy {
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   readonly push = inject(PushNotificationService);
   readonly connection = inject(ConnectivityService);
   private readonly panelesCargados = new Set<'noticias' | 'eventos'>();
@@ -64,6 +65,7 @@ export class Navbar implements OnInit, AfterViewInit, OnDestroy {
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event) => {
         this.actualizarRutaInicio((event as NavigationEnd).urlAfterRedirects);
+        if (!this.browser) return;
         this.verificarAutenticacion();
         this.panelInstitucionalActivo = null;
         this.isMobileMenuOpen = false;
@@ -73,6 +75,7 @@ export class Navbar implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit() {
     this.actualizarRutaInicio(this.router.url);
+    if (!this.browser) return;
     this.verificarAutenticacion();
 
     this.isScrolled = window.scrollY > this.SCROLL_THRESHOLD;
@@ -105,6 +108,7 @@ export class Navbar implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    if (!this.browser) return;
     this.navbarResizeObserver?.disconnect();
     clearTimeout(this.panelShowTimeout);
     clearTimeout(this.panelHideTimeout);

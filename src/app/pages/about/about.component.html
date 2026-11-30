@@ -1,7 +1,7 @@
 <header class="about-hero">
   <div class="hero-content">
     <h1>Quiénes Somos</h1>
-    <p>Conoce nuestra institución, nuestra misión, visión y los valores que nos guían.</p>
+    <p>Somos el Instituto de Estudios Superiores Tiozihuatl (IEST), en Huejutla de Reyes, Hidalgo.</p>
   </div>
   <div class="about-hero-wave">
     <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -10,7 +10,7 @@
   </div>
 </header>
 
-<ng-container *ngIf="cargando">
+<ng-container *ngIf="browser && cargando">
   <p class="about-loading-status" role="status">Cargando información institucional…</p>
   <div class="about-sections" aria-hidden="true">
     <div class="about-split" *ngFor="let reverse of [false, true]" [class.about-split--reverse]="reverse">
@@ -33,7 +33,7 @@
   </div>
 </ng-container>
 
-<div *ngIf="!cargando" class="about-sections">
+<div *ngIf="browser && !cargando" class="about-sections">
   <section *ngIf="mision" class="about-split" aria-labelledby="about-mision-title">
     <div class="about-split-media" aria-hidden="true">
       <svg width="88" height="88" viewBox="0 0 52 52" fill="none" focusable="false">

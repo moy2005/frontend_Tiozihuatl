@@ -1,5 +1,5 @@
-import { Component, OnInit, CUSTOM_ELEMENTS_SCHEMA,ViewEncapsulation } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, CUSTOM_ELEMENTS_SCHEMA, ViewEncapsulation, PLATFORM_ID, inject } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { AboutService, AboutItem } from '../../api/services/about.service';
 
 @Component({
@@ -12,6 +12,7 @@ import { AboutService, AboutItem } from '../../api/services/about.service';
   encapsulation: ViewEncapsulation.None
 })
 export class AboutComponent implements OnInit {
+  protected readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
 
   cargando = true;
   error = false;
@@ -23,6 +24,7 @@ export class AboutComponent implements OnInit {
   constructor(private aboutService: AboutService) {}
 
   ngOnInit(): void {
+    if (!this.browser) return;
     this.aboutService.getAllPublic().subscribe({
       next: (data: AboutItem[]) => {
         this.mision  = data.find(i => i.type === 'MISION');

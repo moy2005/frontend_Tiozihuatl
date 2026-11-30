@@ -19,10 +19,12 @@ valor distinto de `.node-version`.
 
 ## Rutas y encabezados
 
-- Pages aplica su fallback SPA porque no se publica un `404.html` en la raíz: cualquier
-  ruta (`/inicio`, `/sin-conexion?volver=...`) entrega `index.html`.
+- Pages sirve HTML prerenderizado para la portada, Quiénes Somos y Contacto.
+  Las rutas conocidas de la SPA entregan `index.csr.html` según `public/_redirects`.
+  Las rutas desconocidas devuelven HTTP 404 con la interfaz existente de Angular,
+  prerenderizada y copiada a `404.html` al compilar.
 - `public/_headers` define `Cache-Control: no-cache, no-transform` y
-  `Permissions-Policy: microphone=(self)`.
+  `Permissions-Policy: microphone=(self)`, además de `noindex` en las rutas privadas y operativas.
 - Mantén desactivadas Web Analytics automática y cualquier función que modifique el HTML
   tras el build: el service worker rechazaría la versión por hash distinto.
 
@@ -46,15 +48,16 @@ debe registrarlas de nuevo. Tras cambiar variables, redespliega el servicio en R
 npm run verify:pwa:deployed -- https://<dominio-de-pages>
 ```
 
-El comando solo lee el sitio: compara cada recurso precargado con `ngsw.json` y comprueba
-que las rutas SPA entreguen el mismo HTML versionado.
+El comando solo lee el sitio. Compara cada recurso precargado con `ngsw.json` y comprueba
+el shell de las rutas SPA. Para validar también el HTML público y publicar en Google,
+consulta [Publicación y verificación en Google](seo-google.md).
 
 Comprobación manual en el navegador:
 
 1. Abrir el sitio con conexión y esperar a que el pie de página indique la descarga
    offline completa.
 2. En DevTools › Application, confirmar que el service worker controla la página.
-3. Activar modo sin conexión y recargar `/inicio`, `/about` y `/sin-conexion`.
+3. Activar modo sin conexión y recargar `/`, `/about/` y `/sin-conexion`.
 4. Intentar `/materiales`: debe redirigir a `/sin-conexion`.
 5. Restablecer la conexión y probar inicio de sesión, CORS y activación de notificaciones.
-6. Publicar otra versión y comprobar el aviso de actualización.
+6. Publicar otra versión y comprobar que se aplique en la próxima recarga completa.

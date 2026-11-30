@@ -14,6 +14,7 @@ import { ActivatedRoute, RouterModule } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { EventsService } from '../../api/services/events.service';
 import { TextoEnlazadoComponent } from '../../components/texto-enlazado/texto-enlazado';
+import { SeoService } from '../../seo/seo.service';
 
 interface EventoImagenDetalle {
   id_imagen?: number;
@@ -65,6 +66,7 @@ export class DetalleEventoComponent implements OnInit {
     private eventsService: EventsService,
     private cdr: ChangeDetectorRef,
     private viewportScroller: ViewportScroller,
+    private seo: SeoService,
   ) {}
 
   ngOnInit(): void {
@@ -74,9 +76,10 @@ export class DetalleEventoComponent implements OnInit {
   async cargarDetalle(): Promise<void> {
     this.cargando = true;
     this.noEncontrado = false;
+    const routeId = this.route.snapshot.paramMap.get('id');
 
     try {
-      const id = Number(this.route.snapshot.paramMap.get('id'));
+      const id = Number(routeId);
 
       if (!Number.isInteger(id) || id <= 0) {
         this.noEncontrado = true;
@@ -88,6 +91,7 @@ export class DetalleEventoComponent implements OnInit {
       this.noEncontrado = !this.evento;
 
       if (this.evento) {
+        this.seo.publishDetail('eventos', id, this.evento.titulo, this.evento.descripcion);
         this.galeria = this.obtenerGaleria();
         this.imagenActiva = 0;
         this.visorAbierto = false;
@@ -97,6 +101,7 @@ export class DetalleEventoComponent implements OnInit {
       this.noEncontrado = error?.status === 404;
       this.evento = null;
     } finally {
+      if (this.noEncontrado) this.seo.excludeDetail('eventos', routeId);
       this.cargando = false;
     }
   }

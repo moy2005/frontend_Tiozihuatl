@@ -202,6 +202,15 @@ body.home-navbar-route app-footer .iest-footer {
   .home-brand-sticky { height: 100dvh; }
 }
 
+.home-institution-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  margin: 0;
+}
+
 .home-brand-overlay {
   position: absolute;
   inset: 0;

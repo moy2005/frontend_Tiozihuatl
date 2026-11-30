@@ -4,10 +4,12 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
-    "build:pwa": "ng build --configuration production && npm run verify:pwa",
+    "build": "ng build --configuration production && node scripts/prepare-pages.mjs",
+    "build:pwa": "npm run build && npm run verify:pwa && npm run verify:seo",
     "verify:pwa": "node scripts/verify-pwa.mjs",
     "verify:pwa:deployed": "node scripts/verify-pwa-deployed.mjs",
+    "verify:seo": "node scripts/verify-seo.mjs",
+    "verify:seo:deployed": "node scripts/verify-seo.mjs --deployed",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:pwa": "ng test --watch=false --browsers=ChromeHeadless --include=src/app/pwa/**/*.spec.ts"

@@ -1,6 +1,6 @@
-import { Component, OnInit, ViewEncapsulation, ViewChild, ElementRef, CUSTOM_ELEMENTS_SCHEMA, inject } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation, ViewChild, ElementRef, CUSTOM_ELEMENTS_SCHEMA, PLATFORM_ID, inject } from '@angular/core';
 import { ConnectivityService } from '../../pwa/connectivity.service';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ContactService } from '../../api/services/contact.service';
 import { firstValueFrom } from 'rxjs';
@@ -29,6 +29,7 @@ interface ContactInfo {
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class ContactanosComponent implements OnInit {
+  protected readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   readonly connection = inject(ConnectivityService);
   @ViewChild('mapSection') mapSection!: ElementRef;
 
@@ -63,7 +64,7 @@ export class ContactanosComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.cargarContacto();
+    if (this.browser) void this.cargarContacto();
   }
 
   async cargarContacto(): Promise<void> {

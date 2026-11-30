@@ -21,7 +21,7 @@ export class OfflinePageComponent {
   readonly retryFailed = signal(false);
   readonly downloaded = computed(() => this.pwa.assetsReady() && this.content.complete() && this.content.iconsReady());
   readonly pages: { title: string; description: string; route: string; icon: string; path?: PublicContentPath }[] = [
-    { title: 'Inicio', description: 'Conoce el instituto y su comunidad.', route: '/inicio', icon: '⌂' },
+    { title: 'Inicio', description: 'Conoce el instituto y su comunidad.', route: '/', icon: '⌂' },
     { title: 'Nosotros', description: 'Nuestra misión, visión y valores.', route: '/about', icon: '◎', path: '/about' },
     { title: 'Contacto', description: 'Dirección, horarios y medios de atención.', route: '/contactanos', icon: '✉', path: '/contact' },
     { title: 'Seguridad', description: 'Recomendaciones para cuidar tu información.', route: '/seguridad', icon: '◇' },

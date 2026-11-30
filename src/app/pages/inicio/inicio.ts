@@ -5,6 +5,7 @@ import {
   ElementRef,
   NgZone,
   OnDestroy,
+  PLATFORM_ID,
   QueryList,
   ViewChild,
   ViewChildren,
@@ -14,7 +15,7 @@ import {
   untracked,
 } from '@angular/core';
 import { ConnectivityService } from '../../pwa/connectivity.service';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { firstValueFrom, Subscription } from 'rxjs';
 import { NewsService } from '../../api/services/news.service';
@@ -98,6 +99,7 @@ const PAPEL = {
   encapsulation: ViewEncapsulation.None,
 })
 export class InicioComponent implements AfterViewInit, OnDestroy {
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   readonly connection = inject(ConnectivityService);
   private readonly copiaInicio = inject(HomeOfflineService);
   @ViewChild('brandSentinel') brandSentinel!: ElementRef<HTMLElement>;
@@ -187,6 +189,7 @@ export class InicioComponent implements AfterViewInit, OnDestroy {
     private eventsService: EventsService,
     private ngZone: NgZone
   ) {
+    if (!this.browser) return;
     effect(() => {
       const available = this.connection.available();
       untracked(() => {
@@ -198,6 +201,7 @@ export class InicioComponent implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
+    if (!this.browser) return;
     this.ngZone.runOutsideAngular(() => {
       requestAnimationFrame(() => {
         this.medirLogoInicial();
@@ -221,6 +225,7 @@ export class InicioComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    if (!this.browser) return;
     this.cargaId++;
     window.removeEventListener('scroll', this.onBrandScroll);
     window.removeEventListener('resize', this.onBrandResize);

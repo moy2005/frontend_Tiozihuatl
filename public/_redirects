@@ -1,0 +1,64 @@
+# La portada institucional se publica en la raíz.
+/inicio / 301
+/inicio/ / 301
+/about /about/ 301
+/contactanos /contactanos/ 301
+/error-404 /error-404/ 301
+
+# Las rutas del portal conservan su URL con una reescritura al shell.
+# Pages sirve index.csr.html en la URL sin extensión /index.csr.
+/sin-conexion /index.csr 200
+/login /index.csr 200
+/register /index.csr 200
+/forgot-password /index.csr 200
+/reset-password /index.csr 200
+/verificar-correo /index.csr 200
+/activar /index.csr 200
+/privacidad /index.csr 200
+/terminos /index.csr 200
+/seguridad /index.csr 200
+/noticias /index.csr 200
+/eventos /index.csr 200
+/calendario /index.csr 200
+/catalogo /index.csr 200
+/perfil /index.csr 200
+/magazines /index.csr 200
+/cart /index.csr 200
+/checkout /index.csr 200
+/my-purchases /index.csr 200
+/my-loans /index.csr 200
+/materiales /index.csr 200
+/materiales-doc /index.csr 200
+/admin /index.csr 200
+/admin/dashboard /index.csr 200
+/admin/usuarios /index.csr 200
+/admin/preguntas /index.csr 200
+/admin/contactos /index.csr 200
+/admin/noticias /index.csr 200
+/admin/eventos /index.csr 200
+/admin/libros /index.csr 200
+/admin/calendario-admin /index.csr 200
+/admin/prestamos /index.csr 200
+/admin/backups /index.csr 200
+/admin/about /index.csr 200
+/admin/revistas /index.csr 200
+/admin/pagos /index.csr 200
+/admin/descuentos /index.csr 200
+/admin/monitoreo /index.csr 200
+/admin/reportes /index.csr 200
+/admin/mantenimiento /index.csr 200
+/admin/periodos /index.csr 200
+/admin/materias /index.csr 200
+/admin/materiales /index.csr 200
+/admin/privacidad /index.csr 200
+/admin/terminos /index.csr 200
+/admin/notificaciones /index.csr 200
+/error-400 /index.csr 200
+/error-500 /index.csr 200
+
+/noticias/:id /index.csr 200
+/eventos/:id /index.csr 200
+/magazines/view/:id /index.csr 200
+/magazines/:id /index.csr 200
+/biblioteca/detalle/:id /index.csr 200
+/biblioteca/libro/:id /index.csr 200
