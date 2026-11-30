@@ -49,10 +49,11 @@ export class Footer implements OnInit {
     institucional: [
       { label: 'Inicio', path: '/' },
       { label: 'Quiénes somos', path: '/about' },
-      { label: 'Uso sin conexión', path: '/sin-conexion' },
       { label: 'Noticias', path: '/noticias' },
-      { label: 'Contáctanos', path: '/contactanos' },
+      { label: 'Eventos', path: '/eventos' },
       { label: 'Calendario', path: '/calendario' },
+      { label: 'Contacto', path: '/contactanos' },
+      { label: 'Uso sin conexión', path: '/sin-conexion' },
     ],
     servicios: [
       { label: 'Catálogo bibliográfico', path: '/catalogo' },

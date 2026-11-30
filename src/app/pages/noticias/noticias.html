@@ -90,7 +90,7 @@
     </div>
   </div>
 
-  <div *ngIf="!cargandoNoticias && noticias.length === 0" class="empty-wrapper">
+  <div *ngIf="browser && !cargandoNoticias && noticias.length === 0" class="empty-wrapper">
     <i class="ph ph-newspaper"></i>
     <h3>No hay noticias disponibles</h3>
     <p>Pronto se publicarán nuevas noticias institucionales.</p>

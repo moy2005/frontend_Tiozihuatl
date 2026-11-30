@@ -1,5 +1,5 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA, OnInit, ViewEncapsulation } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, inject, OnInit, PLATFORM_ID, ViewEncapsulation } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { NewsService } from '../../api/services/news.service';
@@ -34,6 +34,7 @@ const TODAS = 'Todas';
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class NoticiasComponent implements OnInit {
+  readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   cargandoNoticias = false;
   noticias: Noticia[] = [];
   noticiasFiltradas: Noticia[] = [];
@@ -46,7 +47,7 @@ export class NoticiasComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.cargarNoticias();
+    if (this.browser) this.cargarNoticias();
   }
 
   async cargarNoticias(): Promise<void> {

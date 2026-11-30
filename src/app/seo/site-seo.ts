@@ -1,11 +1,12 @@
 export const SITE_ORIGIN = 'https://iestiozihuatl.com.mx';
 export const INSTITUTE_NAME = 'Instituto de Estudios Superiores Tiozihuatl';
+export const SITE_NAME = 'IEST Tiozihuatl';
 export const HOME_TITLE = `IEST | ${INSTITUTE_NAME}`;
 
 export const PUBLIC_SEO = {
   '/': {
     title: HOME_TITLE,
-    description: 'Sitio oficial del Instituto de Estudios Superiores Tiozihuatl (IEST), en Huejutla de Reyes, Hidalgo. Consulta información institucional, noticias, eventos y contacto.',
+    description: 'El Instituto de Estudios Superiores Tiozihuatl (IEST) forma profesionales de enfermería en Huejutla de Reyes, Hidalgo. Consulta noticias, eventos y contacto.',
   },
   '/about': {
     title: 'Quiénes somos | IEST Tiozihuatl',
@@ -41,4 +42,4 @@ export const PUBLIC_SEO = {
   },
 } as const;
 
-export const PRERENDER_PATHS = ['/', '/about', '/contactanos'] as const;
+export const PRERENDER_PATHS = ['/', '/about', '/contactanos', '/noticias', '/eventos'] as const;

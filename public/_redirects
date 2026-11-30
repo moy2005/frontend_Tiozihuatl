@@ -3,6 +3,8 @@
 /inicio/ / 301
 /about /about/ 301
 /contactanos /contactanos/ 301
+/noticias /noticias/ 301
+/eventos /eventos/ 301
 /error-404 /error-404/ 301
 
 # Las rutas del portal conservan su URL con una reescritura al shell.
@@ -17,8 +19,6 @@
 /privacidad /index.csr 200
 /terminos /index.csr 200
 /seguridad /index.csr 200
-/noticias /index.csr 200
-/eventos /index.csr 200
 /calendario /index.csr 200
 /catalogo /index.csr 200
 /perfil /index.csr 200

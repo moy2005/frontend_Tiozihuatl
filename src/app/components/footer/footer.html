@@ -10,7 +10,7 @@
         <h2 class="iest-titulo">¿Tienes dudas? Estamos para <span class="iest-marcador">ayudarte.</span></h2>
         <div class="iest-marca">
           <img src="/offline/footer-logo.webp" alt="" width="48" height="48" />
-          <p>Instituto de Estudios Superiores Tiozihuatl<span>Vocación, Fe y Esperanza</span></p>
+          <p>Instituto de Estudios Superiores Tiozihuatl<span data-nosnippet>Vocación, Fe y Esperanza</span></p>
         </div>
       </div>
 
@@ -26,13 +26,13 @@
           @if (contacto.telefono) {
             <li>
               <i class="ph ph-phone" aria-hidden="true"></i>
-              <a class="iest-tel" [href]="'tel:' + normalizePhone(contacto.telefono)">{{ contacto.telefono }}</a>
+              <a class="iest-tel" [href]="'tel:' + normalizePhone(contacto.telefono)"><span data-nosnippet>{{ contacto.telefono }}</span></a>
             </li>
           }
           @if (contacto.whatsapp) {
             <li>
               <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
-              <a [href]="destinoExterno('https://wa.me/' + normalizePhone(contacto.whatsapp))" [attr.target]="connection.state() === 'offline' ? null : '_blank'" [attr.title]="connection.state() === 'offline' ? 'Temporalmente inaccesible: requiere conexión' : null" rel="noopener noreferrer">También por WhatsApp</a>
+              <a [href]="destinoExterno('https://wa.me/' + normalizePhone(contacto.whatsapp))" [attr.target]="connection.state() === 'offline' ? null : '_blank'" [attr.title]="connection.state() === 'offline' ? 'Temporalmente inaccesible: requiere conexión' : null" rel="noopener noreferrer"><span data-nosnippet>También por WhatsApp</span></a>
             </li>
           }
           @if (contacto.correo) {

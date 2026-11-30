@@ -9,9 +9,11 @@ const preferredPages = [
   ['/', 'index.html', /Instituto de Estudios Superiores[\s\S]*?Tiozihuatl/i],
   ['/about/', 'about/index.html', /Qui[eé]nes Somos/i],
   ['/contactanos/', 'contactanos/index.html', /Cont[aá]ctanos/i],
+  ['/noticias/', 'noticias/index.html', /Noticias Institucionales/i],
+  ['/eventos/', 'eventos/index.html', /Eventos Institucionales/i],
 ];
 const sitemapPaths = [
-  '/', '/about/', '/contactanos/', '/noticias', '/eventos', '/calendario', '/privacidad', '/terminos', '/seguridad',
+  ...preferredPages.map(([path]) => path), '/calendario', '/privacidad', '/terminos', '/seguridad',
 ];
 const localFile = path => readFile(new URL(path, output), 'utf8');
 
@@ -48,11 +50,18 @@ for (const [path, file, heading] of preferredPages) {
   const markup = html.match(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i);
   if (path === '/') {
     assert.match(html, /<title>IEST \| Instituto de Estudios Superiores Tiozihuatl<\/title>/);
+    assert.match(html, /<meta property="og:site_name" content="IEST Tiozihuatl"/);
+    assert.match(html, /<link rel="icon" type="image\/png" sizes="192x192" href="\/icons\/iest-icon-192\.png"/);
+    assert.match(html, /<span data-nosnippet(?:="")?>Vocación, Fe y Esperanza<\/span>/i);
+    for (const href of ['/about', '/contactanos', '/noticias', '/eventos']) {
+      assert.ok(html.includes(`href="${href}"`), 'Enlace institucional ' + href);
+    }
     assert.ok(markup, 'Faltan los datos institucionales');
     const graph = JSON.parse(markup[1])['@graph'];
     const website = graph.find(entity => entity['@type'] === 'WebSite');
     const institute = graph.find(entity => entity['@type'] === 'CollegeOrUniversity');
     assert.equal(website.url, site + '/');
+    assert.equal(website.name, 'IEST Tiozihuatl');
     assert.equal(website.publisher['@id'], institute['@id']);
     assert.ok(website.alternateName.includes('IEST'));
     assert.equal(institute.logo, site + '/offline/logo.png');
@@ -69,7 +78,12 @@ assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/site
 assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]), sitemapPaths.map(path => site + path));
 
 if (deployed) {
-  for (const path of ['/noticias', '/eventos', '/calendario', '/privacidad', '/terminos', '/seguridad']) {
+  for (const [path] of preferredPages.slice(1)) {
+    const alias = await request(path.slice(0, -1));
+    assert.equal(alias.status, 301, path);
+    assert.equal(new URL(alias.headers.get('location'), base).pathname, path);
+  }
+  for (const path of ['/noticias/1', '/eventos/1', '/calendario', '/privacidad', '/terminos', '/seguridad']) {
     await read(path, '', 'text/html');
   }
   for (const path of ['/login', '/reset-password', '/admin', '/admin/usuarios', '/my-loans']) {

@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { HOME_TITLE, INSTITUTE_NAME, PRERENDER_PATHS, PUBLIC_SEO, SITE_ORIGIN } from './site-seo';
+import { HOME_TITLE, INSTITUTE_NAME, PRERENDER_PATHS, PUBLIC_SEO, SITE_NAME, SITE_ORIGIN } from './site-seo';
 
 const HOME_URL = SITE_ORIGIN + '/';
 const INSTITUTE_ID = HOME_URL + '#instituto';
@@ -12,8 +12,8 @@ const homeStructuredData = {
       '@type': 'WebSite',
       '@id': HOME_URL + '#sitio',
       url: HOME_URL,
-      name: INSTITUTE_NAME,
-      alternateName: ['IEST Tiozihuatl', 'IEST'],
+      name: SITE_NAME,
+      alternateName: [INSTITUTE_NAME, 'IEST'],
       inLanguage: 'es-MX',
       publisher: { '@id': INSTITUTE_ID },
     },
@@ -73,7 +73,7 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:title', content: title });
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:url', content: canonical });
-    this.meta.updateTag({ property: 'og:site_name', content: INSTITUTE_NAME });
+    this.meta.updateTag({ property: 'og:site_name', content: SITE_NAME });
 
     let link = this.document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!link) {

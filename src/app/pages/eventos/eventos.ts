@@ -1,11 +1,13 @@
 import {
   Component,
   CUSTOM_ELEMENTS_SCHEMA,
+  inject,
   OnDestroy,
   OnInit,
+  PLATFORM_ID,
   ViewEncapsulation,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { EventsService } from '../../api/services/events.service';
@@ -57,6 +59,7 @@ type FiltroEvento =
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class EventosComponent implements OnInit, OnDestroy {
+  readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   cargandoEventos = false;
   eventos: EventoPublicoDetectado[] = [];
   eventosFiltrados: EventoPublicoDetectado[] = [];
@@ -78,11 +81,11 @@ export class EventosComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    this.cargarEventos();
+    if (this.browser) this.cargarEventos();
   }
 
   ngOnDestroy(): void {
-    document.body.style.overflow = '';
+    if (this.browser) document.body.style.overflow = '';
   }
 
   async cargarEventos(): Promise<void> {

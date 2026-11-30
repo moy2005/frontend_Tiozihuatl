@@ -1,4 +1,5 @@
-import { Component, afterNextRender, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, PLATFORM_ID, afterNextRender, inject, signal } from '@angular/core';
 import { Router, NavigationEnd, ActivatedRoute, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { Navbar } from './components/navbar/navbar';
@@ -35,6 +36,7 @@ export class App {
   private readonly pwa = inject(PwaService);
   private readonly push = inject(PushNotificationService);
   private readonly seo = inject(SeoService);
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   mostrarNavbar = signal(true);
   mostrarFooter = signal(true);
 
@@ -54,8 +56,10 @@ export class App {
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe(event => {
         this.seo.updateRoute(event.urlAfterRedirects);
-        this.auth.registerSessionActivity();
-        void this.push.syncSession(() => this.auth.getSessionUserId());
+        if (this.browser) {
+          this.auth.registerSessionActivity();
+          void this.push.syncSession(() => this.auth.getSessionUserId());
+        }
 
         let currentRoute = this.route.firstChild;
         let hideNavbar = false;
